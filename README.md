@@ -46,7 +46,7 @@ A!HOC is an open-source educational platform designed to address academic integr
 ### Infrastructure & Services
 
 - Kong API Gateway 3.9 (declarative routing)
-- Supabase GoTrue `v2.158.1` (JWT/TOTP auth) & Supabase Studio
+- Supabase GoTrue `v2.158.1` (JWT auth) & Supabase Studio
 - Zenko CloudServer `latest-7.10.19` (S3-compatible object storage)
 - Node.js 20+ & Repomix 0.2.43 (repository AST packer microservice)
 
@@ -54,9 +54,9 @@ A!HOC is an open-source educational platform designed to address academic integr
 
 ## System Architecture & Diagrams
 
-### Module Architecture & Interactions
+### Two-Tier Open-Core Architecture (`DX-OS Open-Core`)
 
-![A!HOC 2-Tier Module Architecture](./docs/architecture/system-architecture.png)
+![DX-OS Open-Core Tier 1 & Tier 2 Decoupling](./docs/architecture/dxos-core-decoupling.png)
 
 ### Layered Data Processing Flow
 
@@ -241,7 +241,7 @@ pnpm run lint
 pnpm run dev
 ```
 
-Application available at: **http://localhost:3000** (or **http://localhost:5174** in Docker)
+Application available at: **http://localhost:5173** (or **http://localhost:5174** in Docker)
 
 ---
 
@@ -362,7 +362,7 @@ Base URL (via Kong Gateway): **http://localhost:8002/api/v1** (or direct backend
 
 ### 2. Identity & Authentication (`/auth`)
 
-- `POST /api/v1/auth/register` — Register a new user account (`email`, `password`, `full_name`, `role`).
+- `POST /api/v1/auth/register` — Register a new user account (`email`, `password`, `full_name`, `user_code`, `role`).
 - `POST /api/v1/auth/login` — Authenticate and receive JWT access and refresh tokens.
 - `POST /api/v1/auth/refresh` — Refresh an expired access token.
 - `GET /api/v1/auth/me` & `PATCH /api/v1/auth/profile` — Retrieve or update the authenticated user's profile.
